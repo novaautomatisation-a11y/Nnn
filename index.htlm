@@ -1,0 +1,1054 @@
+import React, { useState, useEffect } from 'react';
+import { ChevronDown, Check, ArrowRight, Zap, Lock, TrendingUp, Clock, Target, Users, Database, Mail, FileText, BarChart3, Shield, AlertCircle } from 'lucide-react';
+
+export default function NovaAutomateLanding() {
+  const [activeTab, setActiveTab] = useState('audit');
+  const [isVisible, setIsVisible] = useState({});
+  const [formData, setFormData] = useState({
+    prenom: '',
+    nom: '',
+    entreprise: '',
+    email: '',
+    telephone: '',
+    secteur: '',
+    taches: '',
+    outils: '',
+    priorite: 'non-urgent'
+  });
+  const [formStatus, setFormStatus] = useState('idle'); // idle, loading, success, error
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible((prev) => ({ ...prev, [entry.target.id]: true }));
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll('[id]').forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setFormStatus('loading');
+    
+    // Simuler l'envoi (remplacer par votre webhook n8n)
+    try {
+      const response = await fetch('YOUR_N8N_WEBHOOK_URL', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      
+      if (response.ok) {
+        setFormStatus('success');
+        setFormData({
+          prenom: '', nom: '', entreprise: '', email: '', telephone: '',
+          secteur: '', taches: '', outils: '', priorite: 'non-urgent'
+        });
+      } else {
+        setFormStatus('error');
+      }
+    } catch (error) {
+      setFormStatus('error');
+    }
+  };
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+        
+        * {
+          font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        
+        .font-mono {
+          font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .animate-fadeIn {
+          animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        .animate-slideUp {
+          animation: slideUp 0.8s ease-out forwards;
+        }
+        
+        .animate-slideInLeft {
+          animation: slideInLeft 0.8s ease-out forwards;
+        }
+        
+        .animate-slideInRight {
+          animation: slideInRight 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+          from { 
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to { 
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        @keyframes slideInLeft {
+          from { 
+            opacity: 0;
+            transform: translateX(-30px);
+          }
+          to { 
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+        
+        @keyframes slideInRight {
+          from { 
+            opacity: 0;
+            transform: translateX(30px);
+          }
+          to { 
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+        
+        .gradient-border {
+          position: relative;
+          background: white;
+        }
+        
+        .gradient-border::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          padding: 2px;
+          background: linear-gradient(135deg, #6366f1, #8b5cf6, #d946ef);
+          -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          -webkit-mask-composite: xor;
+          mask-composite: exclude;
+        }
+      `}</style>
+
+      {/* Header */}
+      <header className="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex justify-between items-center">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-violet-600 rounded-lg flex items-center justify-center">
+                <Zap className="w-6 h-6 text-white" />
+              </div>
+              <span className="text-xl font-bold text-slate-900">NOVA AUTOMATE</span>
+            </div>
+            
+            <div className="hidden md:flex items-center gap-8">
+              <a href="#services" className="text-slate-600 hover:text-indigo-600 transition font-medium">Services</a>
+              <a href="#methode" className="text-slate-600 hover:text-indigo-600 transition font-medium">Méthode</a>
+              <a href="#offres" className="text-slate-600 hover:text-indigo-600 transition font-medium">Offres</a>
+              <a href="#faq" className="text-slate-600 hover:text-indigo-600 transition font-medium">FAQ</a>
+              <a href="#contact" className="bg-indigo-600 text-white px-6 py-2.5 rounded-lg hover:bg-indigo-700 transition font-semibold">
+                Audit gratuit
+              </a>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 text-white py-20 lg:py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMzLjMxNCAwIDYgMi42ODYgNiA2cy0yLjY4NiA2LTYgNi02LTIuNjg2LTYtNiAyLjY4Ni02IDYtNiIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiLz48L2c+PC9zdmc+')] opacity-20"></div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="animate-fadeIn">
+              <div className="inline-flex items-center gap-2 bg-indigo-500/20 backdrop-blur-sm border border-indigo-400/30 px-4 py-2 rounded-full text-sm font-medium mb-6">
+                <Zap className="w-4 h-4" />
+                Agence d'automatisation basée sur n8n
+              </div>
+              
+              <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
+                Arrêtez de perdre du temps sur des tâches répétitives
+              </h1>
+              
+              <p className="text-xl text-slate-300 mb-8 leading-relaxed">
+                Nous automatisons vos processus métier avec n8n et une utilisation raisonnée de l'IA. 
+                Gagnez des heures chaque semaine, réduisez les erreurs, concentrez-vous sur ce qui compte vraiment.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4 mb-12">
+                <a href="#contact" className="group inline-flex items-center justify-center gap-2 bg-white text-indigo-600 px-8 py-4 rounded-lg font-semibold hover:bg-slate-100 transition shadow-lg">
+                  Demander un audit gratuit
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </a>
+                <a href="#services" className="inline-flex items-center justify-center gap-2 border-2 border-white/30 text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/10 transition">
+                  Découvrir nos services
+                </a>
+              </div>
+              
+              <div className="grid grid-cols-3 gap-6 pt-8 border-t border-white/20">
+                <div>
+                  <div className="text-3xl font-bold mb-1">15h</div>
+                  <div className="text-sm text-slate-400">gagnées par semaine</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-bold mb-1">-80%</div>
+                  <div className="text-sm text-slate-400">d'erreurs manuelles</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-bold mb-1">3-6 mois</div>
+                  <div className="text-sm text-slate-400">retour sur investissement</div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="hidden lg:block animate-fadeIn">
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 to-violet-500/20 rounded-3xl blur-3xl"></div>
+                <div className="relative bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-2xl p-8">
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-4 p-4 bg-slate-700/50 rounded-lg">
+                      <Mail className="w-8 h-8 text-indigo-400" />
+                      <div className="flex-1">
+                        <div className="text-sm font-medium mb-1">Email entrant</div>
+                        <div className="text-xs text-slate-400">Détection automatique</div>
+                      </div>
+                      <Check className="w-5 h-5 text-green-400" />
+                    </div>
+                    
+                    <div className="flex items-center justify-center">
+                      <ArrowRight className="w-6 h-6 text-indigo-400" />
+                    </div>
+                    
+                    <div className="flex items-center gap-4 p-4 bg-indigo-500/20 rounded-lg border border-indigo-500/30">
+                      <Zap className="w-8 h-8 text-indigo-400" />
+                      <div className="flex-1">
+                        <div className="text-sm font-medium mb-1">n8n + IA</div>
+                        <div className="text-xs text-slate-400">Traitement intelligent</div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center justify-center">
+                      <ArrowRight className="w-6 h-6 text-indigo-400" />
+                    </div>
+                    
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg">
+                        <Database className="w-6 h-6 text-violet-400" />
+                        <div className="text-xs font-medium">CRM mis à jour</div>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg">
+                        <FileText className="w-6 h-6 text-violet-400" />
+                        <div className="text-xs font-medium">Notion enrichi</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Social Proof */}
+      <section className="py-12 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-slate-600 mb-8 font-medium">
+            Des entreprises de secteurs variés nous confient déjà leurs processus critiques
+          </p>
+          <div className="flex flex-wrap justify-center items-center gap-12">
+            {['E-commerce', 'Agences', 'PME Services', 'Immobilier', 'Consulting'].map((sector) => (
+              <div key={sector} className="text-slate-400 font-semibold text-lg">
+                {sector}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pour qui */}
+      <section id="pour-qui" className="py-24 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
+              Pour qui ?
+            </h2>
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+              PME et agences qui perdent trop de temps sur des tâches manuelles et répétitives
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                title: 'E-commerce & Retail',
+                problem: 'Gestion manuelle des commandes, stocks désynchronisés, réponses clients chronophages',
+                solution: 'Synchronisation automatique entre boutique, CRM et gestion de stock. Réponses automatisées pour les questions fréquentes.'
+              },
+              {
+                title: 'Agences (Marketing, Immobilier)',
+                problem: 'Saisie répétitive des leads, relances manuelles, reporting fastidieux',
+                solution: 'Création automatique de fiches clients depuis formulaires. Relances programmées. Dashboards mis à jour en temps réel.'
+              },
+              {
+                title: 'PME de Services',
+                problem: 'Tâches administratives envahissantes, facturation manuelle, données dispersées',
+                solution: 'Centralisation des informations. Génération automatique de factures et devis. Workflows métier optimisés.'
+              }
+            ].map((profile, idx) => (
+              <div 
+                key={idx}
+                id={`profile-${idx}`}
+                className={`bg-white rounded-2xl p-8 border-2 border-slate-200 hover:border-indigo-300 transition-all hover:shadow-lg ${
+                  isVisible[`profile-${idx}`] ? 'animate-slideUp' : 'opacity-0'
+                }`}
+                style={{ animationDelay: `${idx * 0.1}s` }}
+              >
+                <h3 className="text-2xl font-bold text-slate-900 mb-4">{profile.title}</h3>
+                <div className="space-y-4">
+                  <div>
+                    <div className="flex items-center gap-2 text-red-600 font-semibold mb-2">
+                      <AlertCircle className="w-5 h-5" />
+                      Problème actuel
+                    </div>
+                    <p className="text-slate-600 text-sm leading-relaxed">{profile.problem}</p>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 text-green-600 font-semibold mb-2">
+                      <Check className="w-5 h-5" />
+                      Avec l'automatisation
+                    </div>
+                    <p className="text-slate-600 text-sm leading-relaxed">{profile.solution}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
+              Ce que nous faisons
+            </h2>
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+              De l'audit à la maintenance, nous gérons l'intégralité du projet d'automatisation
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: Target,
+                title: 'Audit & Cartographie',
+                description: 'Analyse approfondie de vos processus pour identifier les opportunités d\'automatisation à fort impact.'
+              },
+              {
+                icon: Zap,
+                title: 'Design de Workflows',
+                description: 'Conception de scénarios n8n sur mesure, optimisés pour votre contexte métier spécifique.'
+              },
+              {
+                icon: Database,
+                title: 'Intégrations',
+                description: 'Connexion de tous vos outils : Gmail, Notion, Google Sheets, CRM, API tierces et plus encore.'
+              },
+              {
+                icon: Shield,
+                title: 'Maintenance & Support',
+                description: 'Suivi continu, optimisations régulières et support réactif pour garantir la fiabilité de vos automatisations.'
+              }
+            ].map((service, idx) => (
+              <div 
+                key={idx}
+                id={`service-${idx}`}
+                className={`group bg-slate-50 rounded-2xl p-6 hover:bg-indigo-50 border-2 border-transparent hover:border-indigo-200 transition-all ${
+                  isVisible[`service-${idx}`] ? 'animate-slideUp' : 'opacity-0'
+                }`}
+                style={{ animationDelay: `${idx * 0.1}s` }}
+              >
+                <div className="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-indigo-200 transition-colors">
+                  <service.icon className="w-7 h-7 text-indigo-600" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-3">{service.title}</h3>
+                <p className="text-slate-600 leading-relaxed">{service.description}</p>
+              </div>
+            ))}
+          </div>
+          
+          <div className="mt-12 bg-indigo-50 border-l-4 border-indigo-600 rounded-lg p-6">
+            <p className="text-slate-700 leading-relaxed">
+              <strong className="text-indigo-900">Utilisation raisonnée de l'IA :</strong> Nous intégrons des briques d'IA uniquement quand elles apportent un vrai gain concret : tri automatique d'emails, extraction d'informations structurées, résumés de documents, classification de données. Pas de gadget, que des résultats mesurables.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Méthode */}
+      <section id="methode" className="py-24 bg-slate-900 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMzLjMxNCAwIDYgMi42ODYgNiA2cy0yLjY4NiA2LTYgNi02LTIuNjg2LTYtNiAyLjY4Ni02IDYtNiIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIi8+PC9nPjwvc3ZnPg==')] opacity-50"></div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl lg:text-5xl font-bold mb-4">
+              Notre méthode en 4 étapes
+            </h2>
+            <p className="text-xl text-slate-300 max-w-3xl mx-auto">
+              Un processus clair et transparent pour des résultats garantis
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-4 gap-8 relative">
+            {/* Ligne de connexion */}
+            <div className="hidden md:block absolute top-12 left-0 right-0 h-0.5 bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-500"></div>
+            
+            {[
+              {
+                number: '01',
+                title: 'Diagnostic & Audit',
+                description: 'Appel de 30-45 min pour comprendre vos besoins. Identification des tâches chronophages et cartographie de vos outils existants.',
+                duration: '1 jour'
+              },
+              {
+                number: '02',
+                title: 'Design & Validation',
+                description: 'Nous créons des schémas de vos futurs workflows. Proposition détaillée avec devis transparent avant tout engagement.',
+                duration: '2-3 jours'
+              },
+              {
+                number: '03',
+                title: 'Mise en place',
+                description: 'Configuration des workflows n8n, connexion de vos outils, tests approfondis et ajustements jusqu\'à validation complète.',
+                duration: '1-3 semaines'
+              },
+              {
+                number: '04',
+                title: 'Suivi & Optimisation',
+                description: 'Documentation complète, formation de votre équipe, support continu et optimisations basées sur l\'usage réel.',
+                duration: 'En continu'
+              }
+            ].map((step, idx) => (
+              <div 
+                key={idx}
+                id={`step-${idx}`}
+                className={`relative ${isVisible[`step-${idx}`] ? 'animate-slideUp' : 'opacity-0'}`}
+                style={{ animationDelay: `${idx * 0.15}s` }}
+              >
+                <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-2xl p-6 hover:border-indigo-500 transition-all">
+                  <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-violet-500 rounded-xl flex items-center justify-center text-2xl font-bold mb-4 relative z-10">
+                    {step.number}
+                  </div>
+                  <h3 className="text-xl font-bold mb-2">{step.title}</h3>
+                  <p className="text-slate-400 text-sm mb-4 leading-relaxed">{step.description}</p>
+                  <div className="inline-flex items-center gap-2 text-xs text-indigo-400 font-medium">
+                    <Clock className="w-4 h-4" />
+                    {step.duration}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Résultats & Cas d'usage */}
+      <section id="resultats" className="py-24 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
+              Des résultats concrets
+            </h2>
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+              Des entreprises de différents secteurs nous ont déjà confié leurs automatisations
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8 mb-16">
+            {[
+              {
+                situation: 'Gestion manuelle de 50+ demandes clients par jour via email',
+                intervention: 'Centralisation automatique dans Notion avec catégorisation IA',
+                resultat: '12h/semaine économisées, 0 demande perdue, temps de réponse divisé par 3'
+              },
+              {
+                situation: 'Création manuelle de fiches prospects depuis 5 sources différentes',
+                intervention: 'Workflows n8n unifiant tous les canaux vers un CRM unique',
+                resultat: '85% de temps gagné sur la saisie, données enrichies automatiquement'
+              },
+              {
+                situation: 'Reporting hebdomadaire compilé manuellement pendant 4 heures',
+                intervention: 'Dashboard automatisé avec agrégation de données multi-sources',
+                resultat: 'Reporting instantané, mise à jour en temps réel, 4h/semaine libérées'
+              }
+            ].map((cas, idx) => (
+              <div 
+                key={idx}
+                id={`cas-${idx}`}
+                className={`bg-white rounded-2xl p-6 border-2 border-slate-200 ${
+                  isVisible[`cas-${idx}`] ? 'animate-slideUp' : 'opacity-0'
+                }`}
+                style={{ animationDelay: `${idx * 0.1}s` }}
+              >
+                <div className="space-y-4">
+                  <div>
+                    <div className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Situation initiale</div>
+                    <p className="text-sm text-slate-700">{cas.situation}</p>
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-indigo-600 uppercase tracking-wide mb-2">Notre intervention</div>
+                    <p className="text-sm text-slate-700">{cas.intervention}</p>
+                  </div>
+                  <div className="pt-4 border-t border-slate-200">
+                    <div className="text-xs font-bold text-green-600 uppercase tracking-wide mb-2">Résultat</div>
+                    <p className="text-sm font-semibold text-slate-900">{cas.resultat}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          
+          <div className="bg-white rounded-2xl p-8 border-2 border-indigo-200">
+            <h3 className="text-2xl font-bold text-slate-900 mb-6">Pourquoi nous choisir ?</h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Check className="w-6 h-6 text-indigo-600" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-slate-900 mb-1">Expertise métier</h4>
+                  <p className="text-sm text-slate-600">Nous parlons votre langue, pas seulement technique. Nous comprenons vos enjeux business.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Check className="w-6 h-6 text-indigo-600" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-slate-900 mb-1">Solutions pérennes</h4>
+                  <p className="text-sm text-slate-600">Architecture robuste et évolutive. Vous gardez le contrôle, nous assurons la maintenance.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Check className="w-6 h-6 text-indigo-600" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-slate-900 mb-1">ROI mesurable</h4>
+                  <p className="text-sm text-slate-600">Nous suivons le temps gagné, les erreurs évitées et le retour sur investissement concret.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Check className="w-6 h-6 text-indigo-600" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-slate-900 mb-1">Accompagnement complet</h4>
+                  <p className="text-sm text-slate-600">De la conception à la formation, nous restons à vos côtés pour garantir le succès.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Offres */}
+      <section id="offres" className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
+              Nos offres
+            </h2>
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+              Des formules adaptées à votre maturité et vos besoins d'automatisation
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {[
+              {
+                name: 'Starter',
+                price: 'À partir de 2 500 CHF',
+                description: 'Pour tester l\'automatisation sur vos premiers processus',
+                features: [
+                  'Audit initial de vos processus',
+                  '2-3 workflows n8n',
+                  'Intégration de 3-5 outils',
+                  'Documentation complète',
+                  '1 mois de support',
+                  'Formation de 2h'
+                ],
+                cta: 'Démarrer',
+                highlighted: false
+              },
+              {
+                name: 'Pro',
+                price: 'À partir de 7 500 CHF',
+                description: 'Pour une transformation significative de vos opérations',
+                features: [
+                  'Audit approfondi multi-départements',
+                  '5-8 workflows complexes',
+                  'Intégrations multiples illimitées',
+                  'Utilisation avancée de l\'IA',
+                  '3 mois de support prioritaire',
+                  'Formation complète de l\'équipe',
+                  'Optimisations continues'
+                ],
+                cta: 'Choisir Pro',
+                highlighted: true
+              },
+              {
+                name: 'Enterprise',
+                price: 'Sur mesure',
+                description: 'Pour une automatisation à l\'échelle de l\'entreprise',
+                features: [
+                  'Architecture complète sur mesure',
+                  'Workflows illimités',
+                  'Intégrations API complexes',
+                  'IA intégrée à tous les processus',
+                  '6 mois de support dédié',
+                  'Formation continue',
+                  'SLA garantis',
+                  'Évolutions prioritaires'
+                ],
+                cta: 'Nous contacter',
+                highlighted: false
+              }
+            ].map((offre, idx) => (
+              <div 
+                key={idx}
+                id={`offre-${idx}`}
+                className={`relative rounded-2xl p-8 ${
+                  offre.highlighted 
+                    ? 'bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-2xl scale-105' 
+                    : 'bg-slate-50 border-2 border-slate-200'
+                } ${isVisible[`offre-${idx}`] ? 'animate-slideUp' : 'opacity-0'}`}
+                style={{ animationDelay: `${idx * 0.1}s` }}
+              >
+                {offre.highlighted && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-yellow-400 text-slate-900 text-sm font-bold py-1 px-4 rounded-full">
+                    Le plus populaire
+                  </div>
+                )}
+                
+                <h3 className={`text-2xl font-bold mb-2 ${offre.highlighted ? 'text-white' : 'text-slate-900'}`}>
+                  {offre.name}
+                </h3>
+                <div className={`text-3xl font-bold mb-4 ${offre.highlighted ? 'text-white' : 'text-indigo-600'}`}>
+                  {offre.price}
+                </div>
+                <p className={`text-sm mb-6 ${offre.highlighted ? 'text-indigo-100' : 'text-slate-600'}`}>
+                  {offre.description}
+                </p>
+                
+                <ul className="space-y-3 mb-8">
+                  {offre.features.map((feature, fidx) => (
+                    <li key={fidx} className="flex items-start gap-3">
+                      <Check className={`w-5 h-5 flex-shrink-0 mt-0.5 ${
+                        offre.highlighted ? 'text-green-300' : 'text-green-600'
+                      }`} />
+                      <span className={`text-sm ${offre.highlighted ? 'text-white' : 'text-slate-700'}`}>
+                        {feature}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                
+                <a 
+                  href="#contact" 
+                  className={`block w-full text-center py-3 rounded-lg font-semibold transition ${
+                    offre.highlighted
+                      ? 'bg-white text-indigo-600 hover:bg-slate-100'
+                      : 'bg-indigo-600 text-white hover:bg-indigo-700'
+                  }`}
+                >
+                  {offre.cta}
+                </a>
+              </div>
+            ))}
+          </div>
+          
+          <div className="mt-12 text-center bg-yellow-50 border-l-4 border-yellow-400 rounded-lg p-6 max-w-4xl mx-auto">
+            <p className="text-slate-700">
+              <strong>Tarification transparente :</strong> Les prix finaux sont définis après votre audit gratuit. Chaque projet est unique, nous adaptons nos solutions et notre tarification à vos besoins réels et votre budget.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-24 bg-slate-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
+              Questions fréquentes
+            </h2>
+          </div>
+          
+          <div className="space-y-4">
+            {[
+              {
+                q: 'Combien de temps dure un projet d\'automatisation ?',
+                a: 'Cela dépend de la complexité. Pour des workflows simples (offre Starter), comptez 1-2 semaines. Pour des projets plus complexes (Pro), 3-6 semaines. Les projets Enterprise peuvent s\'étaler sur 2-3 mois selon l\'ampleur.'
+              },
+              {
+                q: 'Comment se passe l\'audit gratuit ?',
+                a: 'C\'est un appel de 30-45 minutes où nous discutons de vos processus actuels, des tâches qui vous prennent le plus de temps et des outils que vous utilisez. Nous identifions ensemble les opportunités d\'automatisation à fort impact. Aucun engagement, aucun frais.'
+              },
+              {
+                q: 'Je n\'ai jamais utilisé n8n, est-ce un problème ?',
+                a: 'Absolument pas. Nous nous occupons de tout : installation, configuration, création des workflows et formation. Vous n\'avez pas besoin de connaissances techniques. Nous vous fournissons une documentation claire et une formation adaptée à votre équipe.'
+              },
+              {
+                q: 'Quels outils pouvez-vous connecter ?',
+                a: 'n8n peut se connecter à plus de 400 applications : Gmail, Google Workspace, Notion, Airtable, la plupart des CRM (HubSpot, Salesforce, Pipedrive), Slack, WhatsApp, les bases de données, les APIs REST, et bien plus. Si votre outil a une API, nous pouvons l\'intégrer.'
+              },
+              {
+                q: 'Que se passe-t-il si un workflow tombe en panne ?',
+                a: 'Nos workflows incluent une gestion d\'erreurs robuste et des alertes automatiques. En cas de problème, nous sommes notifiés immédiatement. Selon votre offre, vous bénéficiez d\'un support avec des temps de réponse garantis pour résoudre rapidement tout incident.'
+              },
+              {
+                q: 'Comment utilisez-vous l\'IA dans les automatisations ?',
+                a: 'Nous intégrons l\'IA de manière pragmatique : extraction d\'informations depuis des emails ou documents, catégorisation automatique de données, génération de résumés, analyse de sentiment dans les retours clients. Uniquement quand cela apporte un gain mesurable, pas pour le principe.'
+              },
+              {
+                q: 'Les données sont-elles sécurisées ?',
+                a: 'Absolument. Nous utilisons des connexions sécurisées (HTTPS, OAuth), ne stockons pas de données sensibles inutilement, et pouvons héberger n8n sur vos propres serveurs si nécessaire. Nous respectons le RGPD et les bonnes pratiques de sécurité.'
+              },
+              {
+                q: 'Puis-je modifier les workflows moi-même après la mise en place ?',
+                a: 'Oui, vous gardez le contrôle total. Nous vous formons à l\'utilisation de base de n8n et vous fournissons une documentation détaillée. Pour les modifications simples, vous pouvez le faire en autonomie. Pour les évolutions complexes, nous restons disponibles.'
+              }
+            ].map((faq, idx) => (
+              <details 
+                key={idx}
+                id={`faq-${idx}`}
+                className={`group bg-white rounded-xl border-2 border-slate-200 hover:border-indigo-300 transition-all ${
+                  isVisible[`faq-${idx}`] ? 'animate-slideUp' : 'opacity-0'
+                }`}
+                style={{ animationDelay: `${idx * 0.05}s` }}
+              >
+                <summary className="flex items-center justify-between p-6 cursor-pointer">
+                  <span className="font-semibold text-slate-900 pr-4">{faq.q}</span>
+                  <ChevronDown className="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform flex-shrink-0" />
+                </summary>
+                <div className="px-6 pb-6 text-slate-600 leading-relaxed">
+                  {faq.a}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
+              Demandez votre audit gratuit
+            </h2>
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+              Décrivez-nous votre situation en 2 minutes. Nous vous recontactons sous 24h pour planifier votre diagnostic.
+            </p>
+          </div>
+          
+          <div className="grid lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2">
+              <form onSubmit={handleSubmit} className="bg-slate-50 rounded-2xl p-8 border-2 border-slate-200">
+                <div className="grid md:grid-cols-2 gap-6 mb-6">
+                  <div>
+                    <label className="block text-sm font-semibold text-slate-700 mb-2">
+                      Prénom *
+                    </label>
+                    <input
+                      type="text"
+                      name="prenom"
+                      required
+                      value={formData.prenom}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-indigo-500 focus:outline-none transition"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-slate-700 mb-2">
+                      Nom *
+                    </label>
+                    <input
+                      type="text"
+                      name="nom"
+                      required
+                      value={formData.nom}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-indigo-500 focus:outline-none transition"
+                    />
+                  </div>
+                </div>
+                
+                <div className="mb-6">
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
+                    Entreprise *
+                  </label>
+                  <input
+                    type="text"
+                    name="entreprise"
+                    required
+                    value={formData.entreprise}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-indigo-500 focus:outline-none transition"
+                  />
+                </div>
+                
+                <div className="grid md:grid-cols-2 gap-6 mb-6">
+                  <div>
+                    <label className="block text-sm font-semibold text-slate-700 mb-2">
+                      Email professionnel *
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-indigo-500 focus:outline-none transition"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-slate-700 mb-2">
+                      Téléphone
+                    </label>
+                    <input
+                      type="tel"
+                      name="telephone"
+                      value={formData.telephone}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-indigo-500 focus:outline-none transition"
+                    />
+                  </div>
+                </div>
+                
+                <div className="mb-6">
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
+                    Secteur d'activité
+                  </label>
+                  <select
+                    name="secteur"
+                    value={formData.secteur}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-indigo-500 focus:outline-none transition"
+                  >
+                    <option value="">Sélectionnez...</option>
+                    <option value="ecommerce">E-commerce / Retail</option>
+                    <option value="agence">Agence (Marketing, Immobilier, etc.)</option>
+                    <option value="services">PME de Services</option>
+                    <option value="consulting">Consulting / Coaching</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                </div>
+                
+                <div className="mb-6">
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
+                    Quelles tâches vous prennent le plus de temps ? *
+                  </label>
+                  <textarea
+                    name="taches"
+                    required
+                    rows={4}
+                    value={formData.taches}
+                    onChange={handleChange}
+                    placeholder="Ex : Gestion manuelle des demandes clients, saisie répétitive de données, création de rapports..."
+                    className="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-indigo-500 focus:outline-none transition resize-none"
+                  />
+                </div>
+                
+                <div className="mb-6">
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
+                    Quels outils utilisez-vous actuellement ?
+                  </label>
+                  <input
+                    type="text"
+                    name="outils"
+                    value={formData.outils}
+                    onChange={handleChange}
+                    placeholder="Ex : Gmail, Notion, Google Sheets, HubSpot..."
+                    className="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-indigo-500 focus:outline-none transition"
+                  />
+                </div>
+                
+                <div className="mb-8">
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
+                    Priorité
+                  </label>
+                  <select
+                    name="priorite"
+                    value={formData.priorite}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-indigo-500 focus:outline-none transition"
+                  >
+                    <option value="non-urgent">Non urgent - Je me renseigne</option>
+                    <option value="important">Important - Dans les prochaines semaines</option>
+                    <option value="urgent">Urgent - Le plus tôt possible</option>
+                  </select>
+                </div>
+                
+                <button
+                  type="submit"
+                  disabled={formStatus === 'loading'}
+                  className="w-full bg-indigo-600 text-white py-4 rounded-lg font-semibold hover:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {formStatus === 'loading' ? 'Envoi en cours...' : 'Envoyer ma demande'}
+                </button>
+                
+                {formStatus === 'success' && (
+                  <div className="mt-6 bg-green-50 border-l-4 border-green-600 rounded-lg p-4">
+                    <p className="text-green-900 font-semibold">Merci ! Votre demande a été envoyée.</p>
+                    <p className="text-green-700 text-sm mt-1">Nous vous recontactons sous 24h.</p>
+                  </div>
+                )}
+                
+                {formStatus === 'error' && (
+                  <div className="mt-6 bg-red-50 border-l-4 border-red-600 rounded-lg p-4">
+                    <p className="text-red-900 font-semibold">Une erreur s'est produite.</p>
+                    <p className="text-red-700 text-sm mt-1">Veuillez réessayer ou nous contacter directement.</p>
+                  </div>
+                )}
+                
+                <p className="text-xs text-slate-500 text-center mt-4">
+                  En envoyant ce formulaire, vous acceptez d'être recontacté par NOVA AUTOMATE concernant votre demande.
+                </p>
+              </form>
+            </div>
+            
+            <div className="space-y-6">
+              <div className="bg-gradient-to-br from-indigo-600 to-violet-600 text-white rounded-2xl p-6">
+                <h3 className="text-xl font-bold mb-6">Contact direct</h3>
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-5 h-5 mt-1 flex-shrink-0" />
+                    <div>
+                      <div className="text-sm text-indigo-200 mb-1">Email</div>
+                      <a href="mailto:Novaautomatisation@gmail.com" className="font-medium hover:underline break-all">
+                        Novaautomatisation@gmail.com
+                      </a>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Users className="w-5 h-5 mt-1 flex-shrink-0" />
+                    <div>
+                      <div className="text-sm text-indigo-200 mb-1">Téléphone</div>
+                      <a href="tel:+41782339726" className="font-medium hover:underline text-lg">
+                        078 233 97 26
+                      </a>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Target className="w-5 h-5 mt-1 flex-shrink-0" />
+                    <div>
+                      <div className="text-sm text-indigo-200 mb-1">Adresse</div>
+                      <p className="font-medium">
+                        Rue Jardinière 111<br />
+                        2300 La Chaux-de-Fonds<br />
+                        Suisse
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-slate-50 rounded-2xl p-6 border-2 border-slate-200">
+                <h3 className="text-lg font-bold text-slate-900 mb-4">Nos garanties</h3>
+                <ul className="space-y-3">
+                  {[
+                    'Audit 100% gratuit et sans engagement',
+                    'Réponse garantie sous 24h ouvrées',
+                    'Devis transparent et détaillé',
+                    'Accompagnement personnalisé'
+                  ].map((garantie, idx) => (
+                    <li key={idx} className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-sm text-slate-700">{garantie}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-12 mb-12">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-violet-500 rounded-lg flex items-center justify-center">
+                  <Zap className="w-6 h-6" />
+                </div>
+                <span className="text-xl font-bold">NOVA AUTOMATE</span>
+              </div>
+              <p className="text-slate-400 text-sm leading-relaxed">
+                Automatisation intelligente pour PME et agences. Basés en Suisse romande.
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-bold mb-4">Navigation</h4>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#services" className="text-slate-400 hover:text-white transition">Services</a></li>
+                <li><a href="#methode" className="text-slate-400 hover:text-white transition">Méthode</a></li>
+                <li><a href="#offres" className="text-slate-400 hover:text-white transition">Offres</a></li>
+                <li><a href="#faq" className="text-slate-400 hover:text-white transition">FAQ</a></li>
+                <li><a href="#contact" className="text-slate-400 hover:text-white transition">Contact</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-bold mb-4">Contact</h4>
+              <ul className="space-y-2 text-sm text-slate-400">
+                <li>Novaautomatisation@gmail.com</li>
+                <li>078 233 97 26</li>
+                <li>Rue Jardinière 111</li>
+                <li>2300 La Chaux-de-Fonds</li>
+                <li>Suisse</li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-bold mb-4">Notre équipe</h4>
+              <p className="text-sm text-slate-400 mb-4">
+                Une équipe d'experts en automatisation et optimisation de processus métier.
+              </p>
+              <a href="#contact" className="inline-block bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-indigo-700 transition text-sm">
+                Nous contacter
+              </a>
+            </div>
+          </div>
+          
+          <div className="border-t border-slate-800 pt-8 text-center text-sm text-slate-400">
+            <p>&copy; 2025 NOVA AUTOMATE. Tous droits réservés.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
